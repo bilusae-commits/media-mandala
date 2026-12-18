@@ -1,4 +1,4 @@
-import "./cms-service.js?v=20261218.1";
+import "./cms-service.js?v=20261218.4";
 const CMS=window.MandalaCMS,$=id=>document.getElementById(id);
 const container=$("articles-container"),message=$("page-message"),newButton=$("new-article-button"),logoutButton=$("logout-button"),refreshButton=$("refresh"),searchInput=$("search"),statusFilter=$("status-filter"),categoryFilter=$("category-filter"),resultCount=$("result-count");
 let profile=null,allArticles=[],activeStatus="all";
