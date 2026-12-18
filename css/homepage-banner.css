@@ -4,10 +4,10 @@ body[data-base="./"] #topicBannerSection{
   width:100%!important;margin:0!important;padding:8px 0 24px!important;
   background:transparent!important;
 }
-body[data-base="./"] #topicBannerSection>.w{width:calc(100% - 56px)!important;max-width:960px!important;margin:0 auto!important;padding:0!important}
+body[data-base="./"] #topicBannerSection>.w{width:calc(100% - 2 * var(--home-gutter, 28px))!important;max-width:none!important;margin:0 auto!important;padding:0!important}
 body[data-base="./"] #topicBannerSection .mandala-promo-strip{
   position:relative!important;display:block!important;width:100%!important;
-  height:auto!important;min-height:0!important;aspect-ratio:3 / 1!important;
+  height:auto!important;min-height:0!important;aspect-ratio:4 / 1!important;
   margin:0!important;padding:0!important;overflow:hidden!important;
   background:#000!important;border:0!important;border-radius:16px!important;
   box-shadow:none!important;isolation:isolate!important;
