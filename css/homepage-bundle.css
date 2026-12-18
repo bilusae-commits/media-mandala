@@ -1136,7 +1136,7 @@ body[data-base="./"] .pc-info span { overflow-wrap:anywhere; line-height:1.4; }
 
 
 /* Tablet header: use the same compact menu when six links no longer fit. */
-@media (min-width:761px) and (max-width:900px) {
+@media (min-width:761px) and (max-width:1050px) {
   body[data-base="./"] header#siteHeader .nav { position:relative; }
   body[data-base="./"] .mobile-nav-toggle {
     display:inline-flex;
