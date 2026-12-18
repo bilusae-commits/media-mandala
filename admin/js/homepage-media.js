@@ -6,9 +6,11 @@
   const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#039;');
   // Homepage images are stored in the same private B2 bucket as playlist covers.
   // Use the signed/authenticated proxy for display instead of exposing a private B2 URL directly.
+  const B2_BASE='https://f005.backblazeb2.com/file/Mandala-Podcast/';
   const imageUrl=(url,key)=>{
-    if(!url) return '';
-    return `${API}/functions/v1/homepage-cover-image?url=${encodeURIComponent(url)}&v=${Date.now()}`;
+    const source=String(url||'').trim()||(key?B2_BASE+String(key).replace(/^\/+/, ''):'');
+    if(!source) return '';
+    return `${API}/functions/v1/homepage-cover-image?url=${encodeURIComponent(source)}&v=${Date.now()}`;
   };
   async function getAccessToken(){const db=await window.MandalaSupabase.getClient();const result=await db.auth.getSession();if(result?.error)throw result.error;const token=result?.data?.session?.access_token;if(!token)throw new Error('Sesi pengelola tidak ditemukan. Silakan masuk kembali.');return token}
   async function call(fd){const auth=await MandalaCMS.getCurrentAuth();if(!auth?.authenticated)throw new Error('Sesi pengelola tidak ditemukan. Silakan masuk kembali.');if(auth.role!=='admin')throw new Error('Akses pengunggahan gambar hanya untuk pengelola.');const token=await getAccessToken();const response=await fetch(`${API}/functions/v1/${FN}`,{method:'POST',headers:{Authorization:`Bearer ${token}`},body:fd});const data=await response.json().catch(()=>({}));if(!response.ok||!data.ok)throw new Error(data.error||`Permintaan upload gagal (${response.status})`);return data}
