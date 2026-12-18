@@ -1,12 +1,12 @@
 (function(){
   "use strict";
   const cfg=window.MANDALA_CONFIG||{},api=(cfg.SUPABASE_URL||"").replace(/\/$/,""),key=cfg.SUPABASE_ANON_KEY||cfg.SUPABASE_PUBLISHABLE_KEY;
-  const root=document.getElementById("mandalaPromoStrip"),track=document.getElementById("mandalaPromoTrack");
+  const root=document.getElementById("mandalaPromoStrip"),track=document.getElementById("mandalaPromoTrack"),proxy=api+"/functions/v1/homepage-cover-image";
   if(!root||!track||!api||!key)return;
   
   const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   let slides=[],index=0,timer=null;
-  const imageUrl=url=>String(url||"").trim();
+  const imageUrl=url=>proxy+"?url="+encodeURIComponent(String(url||"").trim());
   const stop=()=>{if(timer){clearInterval(timer);timer=null}};
   const start=()=>{stop();if(slides.length>1&&!document.hidden&&!matchMedia("(prefers-reduced-motion: reduce)").matches)timer=setInterval(()=>go(index+1),5000)};
   function go(next){index=(next+slides.length)%slides.length;track.querySelectorAll(".mandala-promo-slide").forEach((slide,i)=>slide.classList.toggle("is-active",i===index));root.querySelectorAll("[data-banner-dot]").forEach((dot,i)=>dot.setAttribute("aria-current",String(i===index)))}
