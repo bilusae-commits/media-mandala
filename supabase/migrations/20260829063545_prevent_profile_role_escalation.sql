@@ -1,0 +1,1 @@
+drop policy if exists "users update own profile" on public.profiles; create policy "users update own profile" on public.profiles for update to authenticated using (id = (select auth.uid()) and is_editor()) with check (id = (select auth.uid()) and role = 'editor');
