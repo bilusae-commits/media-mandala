@@ -9,9 +9,9 @@
       button.className = 'mandala-mobile-nav-toggle';
       button.setAttribute('aria-label', 'Buka navigasi');
       button.setAttribute('aria-expanded', 'false');
-      button.setAttribute('aria-controls', 'mandala-mobile-navigation');
       button.innerHTML = '<span></span><span></span><span></span>';
       if (!links.id) links.id = 'mandala-mobile-navigation';
+      button.setAttribute('aria-controls', links.id);
       button.addEventListener('click', function () {
         var open = button.getAttribute('aria-expanded') !== 'true';
         button.setAttribute('aria-expanded', String(open));
