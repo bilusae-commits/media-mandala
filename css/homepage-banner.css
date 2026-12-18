@@ -7,7 +7,7 @@ body[data-base="./"] #topicBannerSection{
 body[data-base="./"] #topicBannerSection>.w{width:calc(100% - 56px)!important;max-width:none!important;margin:0 auto!important;padding:0!important}
 body[data-base="./"] #topicBannerSection .mandala-promo-strip{
   position:relative!important;display:block!important;width:100%!important;
-  height:clamp(260px,27vw,360px)!important;min-height:260px!important;
+  height:auto!important;min-height:0!important;aspect-ratio:16 / 5!important;
   margin:0!important;padding:0!important;overflow:hidden!important;
   background:#000!important;border:0!important;border-radius:16px!important;
   box-shadow:none!important;isolation:isolate!important;
@@ -43,7 +43,7 @@ body[data-base="./"] #topicBannerSection .mandala-promo-strip:hover .mandala-pro
 @media(max-width:760px){
  body[data-base="./"] #topicBannerSection{padding:4px 0 18px!important}
  body[data-base="./"] #topicBannerSection>.w{width:calc(100% - 24px)!important}
- body[data-base="./"] #topicBannerSection .mandala-promo-strip{height:clamp(170px,48vw,260px)!important;min-height:170px!important;border-radius:10px!important}
+ body[data-base="./"] #topicBannerSection .mandala-promo-strip{height:auto!important;min-height:0!important;aspect-ratio:16 / 5!important;border-radius:10px!important}
 }
 
 /* The banner must remain visible even while the page reveal observer initializes. */
