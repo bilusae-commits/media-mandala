@@ -99,54 +99,7 @@ window.setTimeout(function(){
 },4500);
 </script>
 <script>
-/* Pure-image topic carousel. Each banner links directly to its matching topic. */
-(function(){
- const strip=document.getElementById("mandalaPromoStrip"),track=document.getElementById("mandalaPromoTrack");
- if(!strip||!track)return;
- const base="assets/images/playlists/";
- window.MANDALA_TOPIC_BANNERS=window.MANDALA_TOPIC_BANNERS||[
-  {title:"Candika Nusantara",href:"topics/candika-nusantara.html",image:base+"playlist-02.jpg"},
-  {title:"Tokoh Hindu",href:"topics/tokoh-hindu.html",image:base+"playlist-03.jpg"},
-  {title:"Dharma Ajaran",href:"topics/dharma-ajaran.html",image:base+"playlist-04.jpg"},
-  {title:"Dharmika",href:"topics/dharmika.html",image:base+"playlist-05.jpg"},
-  {title:"Ekonomi Hindu",href:"topics/ekonomi-hindu.html",image:base+"playlist-06.jpg"},
-  {title:"Jelajah Nusantara",href:"topics/jelajah-nusantara.html",image:base+"playlist-07.jpg"},
-  {title:"Kabar Umat",href:"topics/kabar-umat.html",image:base+"playlist-08.jpg"},
-  {title:"Spiritual",href:"topics/spiritual.html",image:base+"playlist-09.jpg"},
-  {title:"Tradisi & Budaya",href:"topics/tradisi-budaya.html",image:base+"playlist-10.jpg"}
- ];
- const prev=document.createElement("button"),next=document.createElement("button");
- prev.type=next.type="button";prev.className="mandala-promo-arrow is-prev";next.className="mandala-promo-arrow is-next";
- prev.setAttribute("aria-label","Banner sebelumnya");next.setAttribute("aria-label","Banner berikutnya");
- prev.innerHTML="<span aria-hidden='true'>‹</span>";next.innerHTML="<span aria-hidden='true'>›</span>";
- strip.append(prev,next);
- let slides=[],index=0,timer=null;
- function show(nextIndex){
-  if(!slides.length)return;
-  index=(nextIndex+slides.length)%slides.length;
-  slides.forEach((slide,i)=>slide.classList.toggle("is-active",i===index));
- }
- function render(){
-  const items=window.MANDALA_TOPIC_BANNERS.filter(item=>item&&item.href&&item.image);
-  track.replaceChildren(...items.map(item=>{
-   const link=document.createElement("a");link.className="mandala-promo-slide";link.href=item.href;
-   link.setAttribute("aria-label",(item.title||"Jelajahi topik Mandala")+" — buka topik");
-   const img=document.createElement("img");img.src=item.image;img.alt=item.title||"Banner topik Mandala";img.loading="eager";img.decoding="async";
-   link.appendChild(img);return link;
-  }));
-  slides=Array.from(track.querySelectorAll(".mandala-promo-slide"));show(0);
-  prev.hidden=next.hidden=slides.length<2;
- }
- function restart(){if(timer)window.clearInterval(timer);timer=window.setInterval(()=>{if(!document.hidden&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches)show(index+1)},5000)}
- prev.addEventListener("click",()=>{show(index-1);restart()});
- next.addEventListener("click",()=>{show(index+1);restart()});
- strip.addEventListener("mouseenter",()=>{if(timer)window.clearInterval(timer)});
- strip.addEventListener("mouseleave",restart);
- strip.addEventListener("focusin",()=>{if(timer)window.clearInterval(timer)});
- strip.addEventListener("focusout",restart);
- render();restart();
- window.addEventListener("mandala:topic-banners-updated",render);
-})();
+/* Homepage banner is loaded only from Admin-managed Supabase records. */
 (function(){
   const header=document.getElementById("siteHeader"),nav=document.getElementById("primaryNav");
   if(!header||!nav)return;
