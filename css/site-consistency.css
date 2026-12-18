@@ -103,6 +103,14 @@ img[width][height] {
   object-fit: cover;
 }
 
+/* Preserve full artwork on playlist and podcast pages.
+   These page-specific selectors intentionally outrank the generic card crop rule. */
+#grid .thumb img, #featureImg,
+.podcast-page .podcast-cover img,
+.podcast-page .podcast-feature-media img {
+  object-fit: contain;
+}
+
 .grid, .cards, .topic-grid, .topics-grid, .article-grid,
 .video-grid, .playlist-grid, .podcast-grid {
   min-width: 0;
