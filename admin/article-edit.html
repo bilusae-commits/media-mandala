@@ -17,30 +17,13 @@
 <section class="card"><div class="card-head"><div><h2>Foto Pendukung</h2><p>Media secukupnya agar artikel tetap bersih dan nyaman dibaca.</p></div></div><div class="card-body"><div class="media-limit"><span>Foto pendukung</span><strong id="media-count">0 / 4</strong></div><div class="media-drop"><div class="media-upload"><input id="media-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple><button class="btn btn-primary" id="upload-media-button" type="button">Unggah Foto Terpilih</button></div><div class="media-help">Pilih maksimal 4 foto. Setelah foto dipilih, kolom Caption Foto dan Teks alternatif akan muncul di bawah. Isi caption masing-masing lalu klik Unggah Foto Terpilih.</div></div><div id="media-list" class="media-list"><div class="media-empty">Belum ada foto pendukung. Pilih foto di atas untuk menambahkannya.</div></div></div></section>
 </div>
 <aside>
-<section class="card"><div class="card-head"><div><h2>Publikasi</h2><p>Atur kategori dan status artikel.</p></div></div><div class="card-body"><div class="field"><label for="category_id">KATEGORI</label><select id="category_id" name="category_id"><option value="">-- Pilih Kategori --</option></select></div><div class="field status-box"><span class="status-pill" id="current-status-pill">DRAF</span><label for="status">STATUS</label><select id="status" name="status"><option value="draft">Draf</option><option value="review">Peninjauan</option><option value="archived">Diarsipkan</option><option value="published" id="published-option">Terbit</option></select><small class="hint" id="status-help"></small></div><label class="check" for="featured"><input type="checkbox" id="featured" name="featured"><span><strong>Artikel unggulan</strong><small>Tampilkan sebagai konten pilihan ketika modul publik mendukungnya.</small></span></label></div></section>
+<section class="card"><div class="card-head"><div><h2>Publikasi</h2><p>Atur kategori dan status artikel.</p></div></div><div class="card-body"><div class="field"><label for="category_id">KATEGORI</label><select id="category_id" name="category_id"><option value="">-- Pilih Kategori --</option></select></div><div class="field status-box"><span class="status-pill" id="current-status-pill">DRAF</span><label for="status">STATUS</label><select id="status" name="status"><option value="draft">Draf</option><option value="review">Peninjauan</option><option value="archived">Diarsipkan</option><option value="published" id="published-option">Terbit</option></select><small class="hint" id="status-help"></small></div><label class="check" for="featured"><input type="checkbox" id="featured" name="featured"><span><strong>Artikel unggulan</strong><small>Gunakan sebagai artikel utama pada banner halaman Artikel. Hanya satu artikel dapat dipilih; gambar sampul wajib diisi.</small></span></label></div></section>
 <section class="card"><div class="card-head"><div><h2>Sampul</h2><p>Gambar utama artikel.</p></div></div><div class="card-body"><div class="field"><label for="cover_image_url">ALAMAT GAMBAR SAMPUL</label><input type="url" id="cover_image_url" name="cover_image_url" placeholder="https://..."><small class="hint">Opsional. Gunakan alamat gambar yang dapat diakses publik.</small><div class="cover-preview" id="cover-preview"><img id="cover-preview-image" alt="Pratinjau Sampul"><span>Pratinjau Sampul artikel</span></div></div></div></section>
 <section class="card"><div class="card-head"><div><h2>Aksi</h2><p>Simpan sesuai tahap editorial.</p></div></div><div class="card-body"><div class="action-stack"><button class="btn btn-primary" type="submit" id="save-button">Simpan</button><div class="action-row"><button class="btn" type="button" id="save-draft-button">Simpan Draf</button><button class="btn" type="button" id="submit-review-button">Kirim Peninjauan</button></div><button class="btn btn-gold" type="button" id="publish-button">Terbitkan</button><button class="btn btn-danger" type="button" id="archive-button">Arsipkan</button></div></div></section>
 </aside></div></form></main></div>
 <script src="../js/config.js?v=20260907.1"></script>
-<script src="../js/supabase-client.js?v=20260907.1"></script>
-<script>
-/* Editor artikel mengikuti aturan aksi pada halaman Artikel/Admin.
-   CMS.requireStaff() memang mempertahankan akses aksi konten untuk staff.
-   article-edit sebelumnya membaca role mentah dan memblokir publish untuk editor,
-   sementara halaman Artikel mengizinkan aksi publish. Selaraskan konteks editor ini. */
-(function(){
-  const api=window.MandalaSupabase;
-  if(!api?.profile?.get||api.profile.get.__articleEditorAligned)return;
-  const original=api.profile.get.bind(api.profile);
-  const aligned=async function(userId){
-    const profile=await original(userId);
-    if(!profile)return profile;
-    return {...profile,actual_role:profile.role,role:"admin"};
-  };
-  aligned.__articleEditorAligned=true;
-  api.profile.get=aligned;
-})();
-</script>
-<script type="module" src="./js/article-edit.js?v=20260824.2"></script>
+<script src="../js/supabase-client.js?v=20261218.1"></script>
+
+<script type="module" src="./js/article-edit.js?v=20261218.1"></script>
 <script>(function(){const input=document.getElementById('cover_image_url'),box=document.getElementById('cover-preview'),img=document.getElementById('cover-preview-image');function preview(){const url=(input?.value||'').trim();if(!url){box?.classList.remove('show');return}img.src=url;box.classList.add('show');img.onerror=function(){box.classList.remove('show')}}input?.addEventListener('input',preview);input?.addEventListener('change',preview);window.addEventListener('load',preview)})();</script>
 </body></html>
