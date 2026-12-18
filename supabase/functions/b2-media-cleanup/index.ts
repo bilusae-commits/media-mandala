@@ -32,14 +32,17 @@ function resolveKey(input: unknown) {
   let key = raw;
   if (/^https:\/\//i.test(raw)) {
     const u = new URL(raw);
-    if (!/^f[0-9]+\.backblazeb2\.com$/i.test(u.hostname)) {
+    if (u.protocol !== 'https:' || !/^f[0-9]+\.backblazeb2\.com$/i.test(u.hostname)) {
       throw new Error('URL file tidak diizinkan.');
     }
-    const decoded = decodeURIComponent(u.pathname);
-    const expectedBucket = Deno.env.get('B2_PLAYLIST_BUCKET_NAME') || Deno.env.get('B2_BUCKET_NAME') || BUCKET_NAME;
-    const prefix = `/file/${expectedBucket}/`;
-    if (!decoded.startsWith(prefix)) throw new Error('URL harus menunjuk ke bucket media Mandala.');
-    key = decoded.slice(prefix.length);
+    const parts = u.pathname.split('/').filter(Boolean).map((part) => decodeURIComponent(part));
+    if (parts.length < 3 || parts[0] !== 'file') throw new Error('URL bukan tautan file Backblaze yang valid.');
+    const bucketName = parts[1];
+    key = parts.slice(2).join('/');
+    const expectedBucket = key.startsWith('podcasts/')
+      ? (Deno.env.get('B2_BUCKET_NAME') || BUCKET_NAME)
+      : (Deno.env.get('B2_PLAYLIST_BUCKET_NAME') || Deno.env.get('B2_BUCKET_NAME') || BUCKET_NAME);
+    if (bucketName !== expectedBucket) throw new Error('URL tidak menunjuk ke bucket yang sesuai untuk jenis file ini.');
   }
   if (!/^(?:podcasts|playlist-covers)\/[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.[a-z0-9]{1,8}$/i.test(key)) {
     throw new Error('Format key file tidak valid.');
@@ -61,7 +64,7 @@ async function hasReferences(sb: any, key: string) {
   ] as const;
   for (const [table, columns] of specs) {
     const filter = columns.map((column) => `${column}.ilike.%${key}%`).join(',');
-    const { data, error } = await sb.from(table).select('*').or(filter).limit(1).maybeSingle();
+    const { data, error } = await sb.from(table).select('id').or(filter).limit(1).maybeSingle();
     if (error) throw new Error(`Tidak dapat memeriksa referensi ${table}; file tidak dihapus.`);
     if (data) return true;
   }
