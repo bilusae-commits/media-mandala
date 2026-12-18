@@ -18,7 +18,68 @@
   function getDuration(file){return new Promise(resolve=>{if(!file)return resolve(null);const a=document.createElement('audio');a.preload='metadata';a.onloadedmetadata=()=>{URL.revokeObjectURL(a.src);resolve(Number.isFinite(a.duration)?Math.round(a.duration):null)};a.onerror=()=>resolve(null);a.src=URL.createObjectURL(file)})}
   async function uploadAudio(file){if(!file)return audioUrl;if(file.size>50*1024*1024)throw new Error('Berkas audio maksimal 50 MB.');if(!file.type.startsWith('audio/'))throw new Error('Berkas harus berupa audio.');const db=await MandalaSupabase.getClient(),form=new FormData();form.append('action','upload');form.append('file',file,file.name);$('uploadProgress').style.display='block';$('uploadProgress').querySelector('i').style.width='20%';const{data,error}=await db.functions.invoke('podcast-storage',{body:form});if(error){let d='';try{if(error.context instanceof Response){const b=await error.context.clone().json();d=b?.error||''}}catch(_){}throw new Error(d||error.message||'Upload ke Backblaze gagal.')}if(!data?.ok||!data?.key)throw new Error(data?.error||'Upload ke Backblaze gagal.');uploadedAudioKey=data.key;$('uploadProgress').querySelector('i').style.width='100%';return data.key}
   async function cleanupB2(key){if(!key)return null;if(!window.MandalaB2Cleanup?.remove)throw new Error('Layanan pembersihan file belum dimuat.');return await window.MandalaB2Cleanup.remove(key)}
-  async function save(){const title=$('title').value.trim();if(!title)return toast('Judul siniar wajib diisi.',true);const content_type=type(),status=$('status').value;if(!isStaff())return toast('Akses sistem pengelolaan konten tidak valid.',true);if(!isAdmin()&&editing?.status==='published')return toast('Penyunting tidak dapat mengubah podcast yang sudah terbit.',true);if(status==='published'&&!isAdmin()&&editing?.status!=='published')return toast('Hanya Admin yang dapat menerbitkan podcast.',true);if(!isAdmin()&&$('featured').checked!==!!editing?.featured)return toast('Hanya Admin yang dapat mengubah podcast unggulan.',true);const file=$('audio_file').files[0];if(content_type==='audio'&&!file&&!audioUrl)return toast('Unggah berkas audio terlebih dahulu.',true);const yt=content_type==='video'?(youtubeId($('youtube_video_id').value)||youtubeId($('youtube_url').value)):null;if(content_type==='video'&&!yt)return toast('Masukkan alamat YouTube atau ID video yang sah.',true);if(content_type==='audio'&&file)audioUrl=await uploadAudio(file);const payload={title,slug:($('slug').value.trim()||slugify(title)),description:$('description').value.trim()||null,content_type,youtube_url:content_type==='video'?($('youtube_url').value.trim()||null):null,youtube_video_id:yt,audio_url:content_type==='audio'?(audioUrl||null):null,audio_duration:content_type==='audio'&&file?await getDuration(file):(editing?.audio_duration||null),cover_image_url:content_type==='video'?(youtubeThumb()||null):(($('cover_image_url').value.trim()||null)),category_id:$('category_id').value||null,featured:$('featured').checked,status};if(status==='published'&&!editing?.published_at)payload.published_at=new Date().toISOString();else if(status!=='published')payload.published_at=editing?.published_at||null;if(editing)payload.updated_at=new Date().toISOString();else payload.author_id=auth.user.id;const oldAudio=editing?.audio_url||null,newAudio=payload.audio_url;const db=await MandalaSupabase.getClient(),result=editing?await db.from('podcasts').update(payload).eq('id',id):await db.from('podcasts').insert(payload);if(result.error){if(uploadedAudioKey){try{await cleanupB2(uploadedAudioKey)}catch(cleanError){console.error('Gagal membersihkan audio baru yang tidak tersimpan:',cleanError)}uploadedAudioKey=null}throw result.error}let warning='';if(oldAudio&&oldAudio!==newAudio){try{const cleanup=await cleanupB2(oldAudio);if(cleanup?.reason==='still_referenced')warning=' Data lama masih dipakai konten lain sehingga file dipertahankan.'}catch(cleanError){console.error('Audio lama tidak berhasil dibersihkan:',cleanError);warning=' Audio lama belum berhasil dibersihkan; data tersimpan dengan aman.'}}uploadedAudioKey=null;toast('Podcast berhasil disimpan.'+warning,!!warning);setTimeout(()=>location.href='podcasts.html',900)}
+  async function save(){
+    let committed=false;
+    try{
+      const title=$('title').value.trim();
+      if(!title)return toast('Judul audio podcast wajib diisi.',true);
+      const content_type=type(),status=$('status').value;
+      if(!isStaff())return toast('Akses sistem pengelolaan konten tidak valid.',true);
+      if(!isAdmin()&&editing?.status==='published')return toast('Penyunting tidak dapat mengubah podcast yang sudah terbit.',true);
+      if(status==='published'&&!isAdmin()&&editing?.status!=='published')return toast('Hanya Admin yang dapat menerbitkan podcast.',true);
+      if(!isAdmin()&&$('featured').checked!==!!editing?.featured)return toast('Hanya Admin yang dapat mengubah podcast unggulan.',true);
+      const file=$('audio_file').files[0];
+      if(content_type==='audio'&&!file&&!audioUrl)return toast('Unggah berkas audio terlebih dahulu.',true);
+      const yt=content_type==='video'?(youtubeId($('youtube_video_id').value)||youtubeId($('youtube_url').value)):null;
+      if(content_type==='video'&&!yt)return toast('Masukkan alamat YouTube atau ID video yang sah.',true);
+      if(content_type==='audio'&&file)audioUrl=await uploadAudio(file);
+      const payload={
+        title,
+        slug:($('slug').value.trim()||slugify(title)),
+        description:$('description').value.trim()||null,
+        content_type,
+        youtube_url:content_type==='video'?($('youtube_url').value.trim()||null):null,
+        youtube_video_id:yt,
+        audio_url:content_type==='audio'?(audioUrl||null):null,
+        audio_duration:content_type==='audio'&&file?await getDuration(file):(editing?.audio_duration||null),
+        cover_image_url:content_type==='video'?(youtubeThumb()||null):(($('cover_image_url').value.trim()||null)),
+        category_id:$('category_id').value||null,
+        featured:$('featured').checked,
+        status
+      };
+      if(status==='published'&&!editing?.published_at)payload.published_at=new Date().toISOString();
+      else if(status!=='published')payload.published_at=editing?.published_at||null;
+      if(editing)payload.updated_at=new Date().toISOString();
+      else payload.author_id=auth.user.id;
+      const oldAudio=editing?.audio_url||null,newAudio=payload.audio_url;
+      const db=await MandalaSupabase.getClient();
+      const result=editing
+        ?await db.from('podcasts').update(payload).eq('id',id)
+        :await db.from('podcasts').insert(payload);
+      if(result.error)throw result.error;
+      committed=true;
+      let warning='';
+      if(oldAudio&&oldAudio!==newAudio){
+        try{
+          const cleanup=await cleanupB2(oldAudio);
+          if(cleanup?.reason==='still_referenced')warning=' File audio lama masih digunakan konten lain sehingga dipertahankan.';
+        }catch(cleanError){
+          console.error('Audio lama tidak berhasil dibersihkan:',cleanError);
+          warning=' File audio lama belum berhasil dibersihkan; data baru sudah tersimpan dengan aman.';
+        }
+      }
+      uploadedAudioKey=null;
+      toast('Podcast berhasil disimpan.'+warning,!!warning);
+      setTimeout(()=>location.href='podcasts.html',900);
+    }catch(error){
+      if(!committed&&uploadedAudioKey){
+        try{await cleanupB2(uploadedAudioKey)}
+        catch(cleanError){console.error('Audio baru yang gagal disimpan belum dapat dibersihkan:',cleanError)}
+        uploadedAudioKey=null;
+      }
+      throw error;
+    }
+  }
   async function init(){auth=await MandalaSupabase.auth.requireStaff({loginPage:'index.html',deniedPage:'dashboard.html'});if(!auth)return;const admin=isAdmin();const role=$('role');if(role)role.textContent=admin?'PENGELOLA':'PENYUNTING';const publishedOption=$('status')?.querySelector('option[value="published"]');if(publishedOption)publishedOption.disabled=!admin;$('featured').disabled=!admin;await loadCategories();await loadPodcast();document.querySelectorAll('input[name="content_type"]').forEach(e=>e.addEventListener('change',toggleType));$('youtube_url')?.addEventListener('input',()=>{const y=youtubeId($('youtube_url').value);if(y)$('youtube_video_id').value=y;renderCover()});$('youtube_video_id')?.addEventListener('input',renderCover);$('cover_image_url')?.addEventListener('input',renderCover);$('audio_file')?.addEventListener('change',async()=>{const f=$('audio_file').files[0];if(!f){$('audioInfo').textContent='';return}const d=await getDuration(f);$('audioInfo').textContent=`${f.name} · ${(f.size/1048576).toFixed(1)} MB${d?` · ${Math.floor(d/60)}:${String(d%60).padStart(2,'0')}`:''}`});$('slug')?.addEventListener('input',()=>$('slug').dataset.manual='1');$('title')?.addEventListener('input',()=>{if(!$('slug').dataset.manual&&!id)$('slug').value=slugify($('title').value)});$('save')?.addEventListener('click',()=>save().catch(e=>{console.error(e);toast(e.message||'Gagal menyimpan podcast.',true)}));$('cancel')?.addEventListener('click',()=>location.href='podcasts.html');$('logout')?.addEventListener('click',async()=>{await MandalaSupabase.auth.signOut();location.href='index.html'})}
   init().catch(e=>{console.error(e);toast(e.message||'Gagal memuat siniar.',true)})
 })();
