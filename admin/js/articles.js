@@ -17,7 +17,17 @@ async function load(){try{msg("Memuat artikel...");allArticles=await CMS.article
 function isSafeArticleMediaPath(path){const p=String(path||"").trim(),uuid="[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}",ext="[a-z0-9]{1,8}";return new RegExp("^(?:covers/[a-z0-9-]+/"+uuid+"\\."+ext+"|"+uuid+"/"+uuid+"\\."+ext+")$","i").test(p)}
 async function articleMediaStillReferenced(db,asset){
  const path=String(asset.storage_path||"").trim(),url=String(asset.file_url||asset.image_url||"").trim(),needles=[path,url].filter(Boolean);
- const checks=[["articles","cover_image_url"],["articles","content"],["article_media","file_url"],["article_media","image_url"],["article_media","storage_path"],["media","file_url"],["media","storage_path"],["categories","image_url"]];
+ const checks=[
+  ["articles","cover_image_url"],["articles","content"],
+  ["article_media","file_url"],["article_media","image_url"],["article_media","storage_path"],
+  ["media","file_url"],["media","storage_path"],["categories","image_url"],
+  ["videos","thumbnail_url"],["podcasts","cover_image_url"],["playlists","cover_image_url"],
+  ["homepage_banners","image_url"],["homepage_banners","image_key"],
+  ["homepage_settings","hero_image_main"],["homepage_settings","hero_image_secondary"],
+  ["homepage_settings","hero_image_tertiary"],["homepage_settings","hero_overlay_image"],
+  ["homepage_settings","hero_image_main_key"],["homepage_settings","hero_image_secondary_key"],
+  ["homepage_settings","hero_image_tertiary_key"],["homepage_settings","hero_overlay_image_key"]
+ ];
  for(const [table,column] of checks){for(const needle of needles){const{data,error}=await db.from(table).select("id").ilike(column,"%"+needle+"%").limit(1).maybeSingle();if(error)throw new Error("Referensi foto pada "+table+" tidak dapat diperiksa; file dipertahankan.");if(data)return true}}
  return false
 }
