@@ -18,6 +18,6 @@
     go(0);start();
   }
   root.addEventListener("mouseenter",stop);root.addEventListener("mouseleave",start);root.addEventListener("focusin",stop);root.addEventListener("focusout",start);document.addEventListener("visibilitychange",()=>document.hidden?stop():start());
-  async function init(){try{const r=await fetch(api+"/rest/v1/homepage_banners?select=id,image_url,target_url,sort_order&is_active=eq.true&order=sort_order.asc,created_at.asc",{headers:{apikey:key,Authorization:"Bearer "+key}});if(!r.ok)throw Error("Banner HTTP "+r.status);slides=await r.json();render()}catch(e){console.warn("Banner Beranda belum dapat dimuat:",e)}}
+  async function init(){try{const r=await fetch(api+"/rest/v1/homepage_banners?select=id,image_url,target_url,sort_order&is_active=eq.true&order=sort_order.asc,created_at.asc",{headers:{apikey:key}});if(!r.ok)throw Error("Banner HTTP "+r.status);slides=await r.json();render()}catch(e){console.warn("Banner Beranda belum dapat dimuat:",e)}}
   init();
 })();
