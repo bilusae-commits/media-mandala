@@ -20,31 +20,32 @@ function publicUrl(path){return path&&db?db.storage.from(MEDIA_BUCKET).getPublic
 function validArticleMediaPath(path){const p=String(path||"").trim();if(!p||p.split("/").some(x=>!x||x==="."||x===".."))return null;const uuid="[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}",ext="[a-z0-9]{1,8}";const cover=new RegExp("^covers/[a-z0-9-]+/"+uuid+"\\."+ext+"$","i"),media=new RegExp("^"+uuid+"/"+uuid+"\\."+ext+"$","i");return cover.test(p)||media.test(p)?p:null}
 function articleMediaPath(value){const raw=String(value||"").trim();if(!raw)return null;if(!/^https?:\/\//i.test(raw))return validArticleMediaPath(raw);try{const u=new URL(raw),marker="/storage/v1/object/public/"+MEDIA_BUCKET+"/";if(u.hostname!=="roeckoabffhyctfkvbhw.supabase.co"||!u.pathname.includes(marker))return null;return validArticleMediaPath(decodeURIComponent(u.pathname.slice(u.pathname.indexOf(marker)+marker.length)))}catch(_){return null}}
 async function articleMediaReferenced(path,url,excludeArticleId=null){
+ const needles=[path,url].filter(Boolean);
+ for(const needle of needles){
+  let coverQuery=db.from("articles").select("id").ilike("cover_image_url","%"+needle+"%").limit(1);
+  if(excludeArticleId)coverQuery=coverQuery.neq("id",excludeArticleId);
+  const{data,error}=await coverQuery.maybeSingle();
+  if(error)throw new Error("Referensi sampul artikel tidak dapat diperiksa; file dipertahankan.");
+  if(data)return true;
+ }
  const checks=[
-  ["articles","cover_image_url",true],
-  ["articles","content",false],
-  ["article_media","file_url",false],
-  ["article_media","image_url",false],
-  ["article_media","storage_path",false],
-  ["media","file_url",false],
-  ["media","storage_path",false],
-  ["categories","image_url",false],
-  ["videos","thumbnail_url",false],
-  ["podcasts","cover_image_url",false],
-  ["playlists","cover_image_url",false],
-  ["homepage_banners","image_url",false],
-  ["homepage_banners","image_key",false],
-  ["homepage_settings","hero_image_main",false],
-  ["homepage_settings","hero_image_secondary",false],
-  ["homepage_settings","hero_image_tertiary",false],
-  ["homepage_settings","hero_overlay_image",false],
-  ["homepage_settings","hero_image_main_key",false],
-  ["homepage_settings","hero_image_secondary_key",false],
-  ["homepage_settings","hero_image_tertiary_key",false],
-  ["homepage_settings","hero_overlay_image_key",false]
+  ["articles",["content"]],
+  ["article_media",["file_url","image_url","storage_path"]],
+  ["media",["file_url","storage_path"]],
+  ["categories",["image_url"]],
+  ["videos",["thumbnail_url"]],
+  ["podcasts",["cover_image_url"]],
+  ["playlists",["cover_image_url"]],
+  ["homepage_banners",["image_url","image_key"]],
+  ["homepage_settings",["hero_image_main","hero_image_secondary","hero_image_tertiary","hero_overlay_image","hero_image_main_key","hero_image_secondary_key","hero_image_tertiary_key","hero_overlay_image_key"]]
  ];
- for(const [table,column,excludeCurrent] of checks){for(const needle of [path,url].filter(Boolean)){let query=db.from(table).select("id").ilike(column,"%"+needle+"%").limit(1);if(excludeCurrent&&excludeArticleId)query=query.neq("id",excludeArticleId);const{data,error}=await query.maybeSingle();if(error)throw new Error("Referensi file pada "+table+" tidak dapat diperiksa; file dipertahankan.");if(data)return true}}
- return false
+ for(const[table,columns]of checks){
+  const filters=columns.flatMap(column=>needles.map(needle=>column+".ilike.%"+needle+"%"));
+  const{data,error}=await db.from(table).select("id").or(filters.join(",")).limit(1).maybeSingle();
+  if(error)throw new Error("Referensi file pada "+table+" tidak dapat diperiksa; file dipertahankan.");
+  if(data)return true;
+ }
+ return false;
 }
 async function cleanupArticleMedia(value,excludeArticleId=null){const path=articleMediaPath(value);if(!path)return{skipped:true};const url=publicUrl(path);if(await articleMediaReferenced(path,url,excludeArticleId))return{reason:"still_referenced"};const{error}=await db.storage.from(MEDIA_BUCKET).remove([path]);if(error)throw error;return{deleted:true,path}}
 
