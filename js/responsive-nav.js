@@ -2,7 +2,7 @@
   'use strict';
   function setup() {
     document.querySelectorAll('header .nav, header#siteHeader .nav').forEach(function (nav) {
-      var links = nav.querySelector('nav.links');
+      var links = nav.querySelector('nav.links, nav.nav-menu');
       if (!links || nav.querySelector('.mandala-mobile-nav-toggle')) return;
       var button = document.createElement('button');
       button.type = 'button';
