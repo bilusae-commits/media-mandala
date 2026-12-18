@@ -1,0 +1,23 @@
+# Supabase Edge Function deployment settings.
+# Keep verify_jwt aligned with the currently deployed functions.
+
+[functions.b2-media-cleanup]
+verify_jwt = true
+
+[functions.podcast-audio]
+verify_jwt = false
+
+[functions.homepage-cover-image]
+verify_jwt = false
+
+[functions.homepage-cover-upload]
+verify_jwt = true
+
+[functions.podcast-storage]
+verify_jwt = true
+
+[functions.playlist-cover-upload-v2]
+verify_jwt = true
+
+[functions.playlist-cover-proxy]
+verify_jwt = false
