@@ -1,6 +1,6 @@
 /* Independent homepage ad banner: restore the original dark frame and keep the full artwork visible. */
 body[data-base="./"] #topicBannerSection{
-  display:block!important;visibility:visible!important;opacity:1!important;
+  display:block!important;visibility:visible!important;opacity:1!important;transform:none!important;
   width:100%!important;margin:0!important;padding:8px 0 24px!important;
   background:transparent!important;
 }
@@ -45,3 +45,6 @@ body[data-base="./"] #topicBannerSection .mandala-promo-strip:hover .mandala-pro
  body[data-base="./"] #topicBannerSection>.w{width:calc(100% - 24px)!important}
  body[data-base="./"] #topicBannerSection .mandala-promo-strip{height:clamp(170px,48vw,260px)!important;min-height:170px!important;border-radius:10px!important}
 }
+
+/* The banner must remain visible even while the page reveal observer initializes. */
+body[data-base="./"] #topicBannerSection.reveal,body[data-base="./"] #topicBannerSection.reveal.is-visible,body[data-base="./"] #topicBannerSection.reveal.visible{opacity:1!important;visibility:visible!important;transform:none!important}
