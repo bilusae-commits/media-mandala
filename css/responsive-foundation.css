@@ -35,7 +35,7 @@ audio { max-width: 100%; }
   min-width: 0;
 }
 :where(h1, h2, h3, h4, p, a, button, label, small, strong) {
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 :where(input, select, textarea, button) { max-width: 100%; }
 :where(table) { max-width: 100%; }
