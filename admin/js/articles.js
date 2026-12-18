@@ -14,6 +14,7 @@ function row(a){const id=esc(a.id),s=String(a.status||"draft").toLowerCase(),tit
 function render(data){resultCount.textContent=`${data.length} artikel ditampilkan dari ${allArticles.length}`;if(!data.length){container.innerHTML='<div class="empty"><strong>Tidak ada artikel</strong>Coba ubah filter atau buat artikel baru.</div>';return}container.innerHTML=`<table class="table"><thead><tr><th>Artikel</th><th>Status</th><th>Kategori</th><th>Dibuat</th><th>Aksi</th></tr></thead><tbody>${data.map(row).join("")}</tbody></table>`}
 function apply(){render(filtered())}
 async function load(){try{msg("Memuat artikel...");allArticles=await CMS.articles();stats(allArticles);cats(allArticles);apply();msg(`${allArticles.length} artikel tersedia.`)}catch(e){console.error(e);container.innerHTML='<div class="empty"><strong>Gagal memuat artikel</strong>Periksa koneksi Supabase dan Console.</div>';msg(e?.message||"Gagal memuat artikel.","error")}}
+function isSafeArticleMediaPath(path){const p=String(path||"").trim(),uuid="[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}",ext="[a-z0-9]{1,8}";return new RegExp("^(?:covers/[a-z0-9-]+/"+uuid+"\\."+ext+"|"+uuid+"/"+uuid+"\\."+ext+")$","i").test(p)}
 async function articleMediaStillReferenced(db,asset){
  const path=String(asset.storage_path||"").trim(),url=String(asset.file_url||asset.image_url||"").trim(),needles=[path,url].filter(Boolean);
  const checks=[["articles","cover_image_url"],["articles","content"],["article_media","file_url"],["article_media","image_url"],["article_media","storage_path"],["media","file_url"],["media","storage_path"],["categories","image_url"]];
@@ -26,7 +27,7 @@ async function deleteArticleAndCleanupMedia(id){
  if(error)throw error;
  await CMS.deleteArticle(id);
  let warning=false,kept=0;
- for(const asset of assets||[]){const path=String(asset.storage_path||"").trim();if(!path)continue;try{if(await articleMediaStillReferenced(db,asset)){kept++;continue}const{error:removeError}=await db.storage.from("article-media").remove([path]);if(removeError)warning=true}catch(e){console.warn("File foto artikel belum berhasil dibersihkan:",e);warning=true}}
+ for(const asset of assets||[]){const path=String(asset.storage_path||"").trim();if(!path)continue;if(!isSafeArticleMediaPath(path)){warning=true;continue}try{if(await articleMediaStillReferenced(db,asset)){kept++;continue}const{error:removeError}=await db.storage.from("article-media").remove([path]);if(removeError)warning=true}catch(e){console.warn("File foto artikel belum berhasil dibersihkan:",e);warning=true}}
  return{warning,kept,files:(assets||[]).filter(x=>x.storage_path).length}
 }
 
