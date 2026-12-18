@@ -24,15 +24,6 @@
         responsive.dataset.mandalaResponsiveFoundation = 'true';
         document.head.appendChild(responsive);
     }
-    if (!document.querySelector('link[data-mandala-favicon]')) {
-        const favicon = document.createElement('link');
-        favicon.rel = 'icon';
-        favicon.type = 'image/svg+xml';
-        favicon.href = resolveAsset('../assets/brand/favicon.svg');
-        favicon.dataset.mandalaFavicon = 'true';
-        document.head.appendChild(favicon);
-    }
-
     function normalizeBranding(){
         const logo = document.querySelector('header .logo, #siteHeader .logo');
         if (logo && !logo.querySelector('img')) {
