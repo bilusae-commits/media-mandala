@@ -22,7 +22,7 @@
 <section class="card"><div class="card-head"><div><h2>Aksi</h2><p>Simpan sesuai tahap editorial.</p></div></div><div class="card-body"><div class="action-stack"><button class="btn btn-primary" type="submit" id="save-button">Simpan</button><div class="action-row"><button class="btn" type="button" id="save-draft-button">Simpan Draf</button><button class="btn" type="button" id="submit-review-button">Kirim Peninjauan</button></div><button class="btn btn-gold" type="button" id="publish-button">Terbitkan</button><button class="btn btn-danger" type="button" id="archive-button">Arsipkan</button></div></div></section>
 </aside></div></form></main></div>
 <script src="../js/config.js?v=20260907.1"></script>
-<script src="../js/supabase-client.js?v=20261218.1"></script>
+<script src="../js/supabase-client.js?v=20261218.2"></script>
 
 <script type="module" src="./js/article-edit.js?v=20261218.1"></script>
 <script>(function(){const input=document.getElementById('cover_image_url'),box=document.getElementById('cover-preview'),img=document.getElementById('cover-preview-image');function preview(){const url=(input?.value||'').trim();if(!url){box?.classList.remove('show');return}img.src=url;box.classList.add('show');img.onerror=function(){box.classList.remove('show')}}input?.addEventListener('input',preview);input?.addEventListener('change',preview);window.addEventListener('load',preview)})();</script>
