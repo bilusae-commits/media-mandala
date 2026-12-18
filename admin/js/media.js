@@ -21,7 +21,7 @@
       const result=await MandalaSupabase.storage.upload(file,'media');
       const db=await MandalaSupabase.getClient();
       const row={file_name:file.name,file_url:result.url,storage_path:result.path,mime_type:file.type,file_size:file.size,alt_text:$('alt').value.trim()||null,uploaded_by:auth.user.id};
-      const {error}=await db.from('media').insert(row); if(error)throw error;
+      const {error}=await db.from('media').insert(row); if(error){try{const cleanup=await db.storage.from('mandala-media').remove([result.path]);if(cleanup.error)console.warn('File media yatim perlu dibersihkan:',cleanup.error);}catch(cleanupError){console.warn('File media yatim perlu dibersihkan:',cleanupError);}throw error;}
       input.value='';$('alt').value='';toast('Media berhasil diupload.');await load();
     }catch(e){toast(e.message||'Pengunggahan gagal. Pastikan tempat penyimpanan mandala-media dan policy Storage sudah aktif.',true);}finally{btn.disabled=false;btn.textContent='+ UNGGAH MEDIA';}
   }
