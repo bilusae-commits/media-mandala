@@ -1,7 +1,8 @@
 /* MANDALA CHANNEL — SUPABASE CONFIGURATION */
 window.MANDALA_CONFIG={
   SUPABASE_URL:"https://roeckoabffhyctfkvbhw.supabase.co",
-  SUPABASE_PUBLISHABLE_KEY:"sb_publishable_rtbdvp4WdU4xMjn9Hyz4SQ_zIWkzWAr"
+  SUPABASE_PUBLISHABLE_KEY:"sb_publishable_rtbdvp4WdU4xMjn9Hyz4SQ_zIWkzWAr",
+  SUPABASE_ANON_KEY:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJvZWNrb2FiZmZoeWN0Zmt2Ymh3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY2MjEyOTAsImV4cCI6MjEwMjE5NzI5MH0.w0CnoI8rTk0B-Jw44Eq96h2sriVJFUI36JUA2UUryjU"
 };
 
 /* Homepage visual bootstrap. Legacy HTML is only a structural fallback.
