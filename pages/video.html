@@ -1136,49 +1136,7 @@ footer{
 </section>
 
 
-<section class="newsSection">
 
-  <div class="w">
-
-    <div class="news reveal">
-
-      <div>
-
-        <div class="k">
-          Warta Mandala
-        </div>
-
-        <h2>
-          Ikuti cerita terbaru.
-        </h2>
-
-        <p>
-          Berita, artikel dan pilihan video langsung ke Surel.
-        </p>
-
-      </div>
-
-
-      <form
-        class="email"
-        id="newsletterForm">
-
-        <input
-          type="email"
-          required
-          placeholder="Surel Anda">
-
-        <button type="submit">
-          DAFTAR
-        </button>
-
-      </form>
-
-    </div>
-
-  </div>
-
-</section>
 
 
 <div
@@ -2842,37 +2800,6 @@ document.addEventListener(
 
   }
 );
-
-
-/* =========================================================
-   NEWSLETTER
-========================================================= */
-
-(function(){
-
-  const form =
-    document.getElementById(
-      "newsletterForm"
-    );
-
-  if(!form){
-    return;
-  }
-
-  form.addEventListener(
-    "submit",
-    function(event){
-
-      event.preventDefault();
-
-      alert(
-        "Formulir Warta Mandala siap dihubungkan ke layanan surel."
-      );
-
-    }
-  );
-
-})();
 
 
 /* =========================================================
