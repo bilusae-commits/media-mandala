@@ -20,6 +20,8 @@ async function initShell(title, active){
  </aside>
  <main class="main"><div class="topbar"><div><div class="title">${title}</div><div class="subtitle">Mandala · Sistem Pengelolaan Konten</div></div><div class="user-mini">${isAdmin ? "PENGELOLA" : "PENYUNTING"} · ${user.email || ""}</div></div><div class="content">`);
  document.querySelectorAll(".nav-link").forEach(a=>{if(a.dataset.page===active)a.classList.add("active");});
+ const settingsLink=document.querySelector(".nav-link[data-page=\"settings\"]");
+ if(settingsLink&&!isAdmin)settingsLink.hidden=true;
  const logout=document.getElementById("logoutBtn");
  if(logout)logout.onclick=async()=>{try{await MandalaCMS.logout();}catch(error){console.error(error);}};
  document.body.classList.add("cms-ready");
