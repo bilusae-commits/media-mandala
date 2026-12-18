@@ -524,3 +524,32 @@ audio { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+
+/* Responsive navigation shared by legacy public pages. */
+.mandala-mobile-nav-toggle{display:none;flex:0 0 42px;width:42px;height:42px;padding:10px;border:1px solid rgba(8,45,86,.16);border-radius:8px;background:#fff;color:#082d56;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:4px}
+.mandala-mobile-nav-toggle span{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .2s,opacity .2s}
+.mandala-mobile-nav-open .mandala-mobile-nav-toggle span:first-child{transform:translateY(6px) rotate(45deg)}
+.mandala-mobile-nav-open .mandala-mobile-nav-toggle span:nth-child(2){opacity:0}
+.mandala-mobile-nav-open .mandala-mobile-nav-toggle span:last-child{transform:translateY(-6px) rotate(-45deg)}
+@media(max-width:1050px){
+  header .nav,header#siteHeader .nav{position:relative;display:flex;align-items:center;gap:12px}
+  header .nav>nav.links,header#siteHeader .nav>nav.links{display:none!important}
+  header .nav>.mandala-mobile-nav-toggle,header#siteHeader .nav>.mandala-mobile-nav-toggle{display:flex;margin-left:auto}
+  header .nav.mandala-mobile-nav-open>nav.links,header#siteHeader .nav.mandala-mobile-nav-open>nav.links{
+    display:flex!important;position:absolute;top:calc(100% + 1px);left:0;right:0;z-index:1200;
+    flex-direction:column;align-items:stretch;gap:0;margin:0;padding:10px 16px;
+    max-height:min(70vh,520px);overflow-y:auto;overflow-x:hidden;
+    background:#fff;border:1px solid rgba(8,45,86,.12);border-radius:0 0 10px 10px;
+    box-shadow:0 14px 28px rgba(6,31,60,.14)
+  }
+  header .nav.mandala-mobile-nav-open>nav.links a,header#siteHeader .nav.mandala-mobile-nav-open>nav.links a{
+    display:block;width:100%;padding:13px 4px;margin:0;border-bottom:1px solid #edf0f3;
+    white-space:normal;text-align:left
+  }
+  header .nav.mandala-mobile-nav-open>nav.links a:last-child,header#siteHeader .nav.mandala-mobile-nav-open>nav.links a:last-child{border-bottom:0}
+}
+@media(max-width:520px){
+  header .nav>.yt,header#siteHeader .nav>.yt{padding:9px 10px;font-size:10px}
+  .mandala-mobile-nav-toggle{width:40px;height:40px;flex-basis:40px}
+}
