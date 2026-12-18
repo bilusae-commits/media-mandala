@@ -38,13 +38,10 @@
       ['homepage_settings',['hero_image_main','hero_image_secondary','hero_image_tertiary','hero_overlay_image','hero_image_main_key','hero_image_secondary_key','hero_image_tertiary_key','hero_overlay_image_key']]
     ];
     for(const[table,columns]of checks){
-      for(const column of columns){
-        for(const needle of needles){
-          const{data,error}=await db.from(table).select('id').ilike(column,'%'+needle+'%').limit(1).maybeSingle();
-          if(error)throw new Error('Referensi media pada '+table+' tidak dapat diperiksa; file dipertahankan.');
-          if(data)return true;
-        }
-      }
+      const filters=columns.flatMap(column=>needles.map(needle=>column+'.ilike.%'+needle+'%'));
+      const{data,error}=await db.from(table).select('id').or(filters.join(',')).limit(1).maybeSingle();
+      if(error)throw new Error('Referensi media pada '+table+' tidak dapat diperiksa; file dipertahankan.');
+      if(data)return true;
     }
     return false;
   }
