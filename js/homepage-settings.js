@@ -116,7 +116,7 @@
     catch(error){renderHomeAudioEmpty("Audio belum dapat dimuat saat ini.");console.warn("Homepage audio unavailable:",error.message)}
   }
 
-  function initHomepageExtras(){setHomepageFavicon();watchPlaylistImages();document.querySelectorAll("#heroImageMain,#heroImageSecondary,#heroImageTertiary").forEach(img=>img.classList.add("is-live"))}
+  function initHomepageExtras(){setHomepageFavicon();document.querySelectorAll("#heroImageMain,#heroImageSecondary,#heroImageTertiary").forEach(img=>img.classList.add("is-live"))}
   if(!url||!key){initHomepageExtras();renderHomeAudioEmpty("Daftar audio belum dapat dimuat.");finishHydration();return}
   const originalLoader=window.loadHomeData;
   if(typeof originalLoader==="function"&&!window.__mandalaHomeLoaderPatched){let sharedPromise=null;window.loadHomeData=function(){if(!sharedPromise){sharedPromise=Promise.resolve().then(()=>originalLoader()).catch(error=>{sharedPromise=null;throw error})}return sharedPromise};if(window.MandalaPublic)window.MandalaPublic.loadHomeData=window.loadHomeData;window.__mandalaHomeLoaderPatched=true}
