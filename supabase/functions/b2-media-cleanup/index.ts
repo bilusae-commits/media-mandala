@@ -50,6 +50,7 @@ function resolveKey(input: unknown) {
 async function hasReferences(sb: any, key: string) {
   const specs = [
     ['podcasts', ['audio_url', 'cover_image_url']],
+    ['videos', ['thumbnail_url']],
     ['playlists', ['cover_image_url']],
     ['articles', ['cover_image_url', 'content']],
     ['categories', ['image_url']],
