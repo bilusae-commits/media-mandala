@@ -1,4 +1,4 @@
-import "./cms-service.js";
+import "./cms-service.js?v=20261218.1";
 
 const CMS = window.MandalaCMS;
 const API = window.MandalaSupabase;
