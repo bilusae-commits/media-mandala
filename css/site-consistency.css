@@ -350,6 +350,11 @@ footer .copy, footer.footer .copy {
   footer .foot, footer.footer .foot, footer .footer-grid, footer.footer .footer-grid {
     grid-template-columns:repeat(2,minmax(0,1fr))!important;
   }
+  /* Keep the brand/introduction row full-width; reserve the two columns for link groups. */
+  footer .foot > :first-child, footer.footer .foot > :first-child,
+  footer .footer-grid > :first-child, footer.footer .footer-grid > :first-child {
+    grid-column:1 / -1!important;
+  }
   footer .w, footer.footer .w { width:calc(100% - 28px)!important; }
 }
 @media(max-width:480px) {
