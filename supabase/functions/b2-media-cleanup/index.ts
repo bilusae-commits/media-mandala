@@ -40,9 +40,11 @@ function resolveKey(input: unknown) {
     const bucketName = parts[1];
     key = parts.slice(2).join('/');
     const expectedBucket = key.startsWith('podcasts/')
-      ? (Deno.env.get('B2_BUCKET_NAME') || BUCKET_NAME)
-      : (Deno.env.get('B2_PLAYLIST_BUCKET_NAME') || Deno.env.get('B2_BUCKET_NAME') || BUCKET_NAME);
-    if (bucketName !== expectedBucket) throw new Error('URL tidak menunjuk ke bucket yang sesuai untuk jenis file ini.');
+      ? Deno.env.get('B2_BUCKET_NAME')
+      : (Deno.env.get('B2_PLAYLIST_BUCKET_NAME') || Deno.env.get('B2_BUCKET_NAME'));
+    if (expectedBucket && bucketName !== expectedBucket) {
+      throw new Error('URL tidak menunjuk ke bucket yang sesuai untuk jenis file ini.');
+    }
   }
   if (!/^(?:podcasts|playlist-covers)\/[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.[a-z0-9]{1,8}$/i.test(key)) {
     throw new Error('Format key file tidak valid.');
