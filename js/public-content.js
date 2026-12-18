@@ -17,6 +17,13 @@
         ui.dataset.mandalaPublicUi = 'true';
         document.head.appendChild(ui);
     }
+    if (!document.querySelector('link[data-mandala-responsive-foundation]')) {
+        const responsive = document.createElement('link');
+        responsive.rel = 'stylesheet';
+        responsive.href = resolveAsset('../css/responsive-foundation.css?v=20261218.1');
+        responsive.dataset.mandalaResponsiveFoundation = 'true';
+        document.head.appendChild(responsive);
+    }
     if (!document.querySelector('link[data-mandala-favicon]')) {
         const favicon = document.createElement('link');
         favicon.rel = 'icon';
