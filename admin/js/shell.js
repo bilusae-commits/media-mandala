@@ -10,7 +10,7 @@ async function initShell(title, active){
  <a class="nav-link" data-page="articles" href="articles.html"><span class="nav-icon">▤</span><span>Artikel</span></a>
  <a class="nav-link" data-page="videos" href="videos.html"><span class="nav-icon">▶</span><span>Video</span></a>
  <a class="nav-link" data-page="playlists" href="playlists.html"><span class="nav-icon">☷</span><span>Daftar Putar</span></a>
- <a class="nav-link" data-page="podcasts" href="podcasts.html"><span class="nav-icon">◉</span><span>Siniar</span></a>
+ <a class="nav-link" data-page="podcasts" href="podcasts.html"><span class="nav-icon">◉</span><span>Podcast</span></a>
  <a class="nav-link" data-page="categories" href="categories.html"><span class="nav-icon">◇</span><span>Kategori</span></a>
  <div class="nav-title">Sistem</div>
  <a class="nav-link" data-page="settings" href="settings.html"><span class="nav-icon">⚙</span><span>Pengaturan</span></a>
