@@ -34,8 +34,11 @@
   }
   function startAutoplay() {
     stopAutoplay();
-    if (slides.length > 1 && !document.hidden &&
-        !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const pointerInside = root.matches(":hover");
+    const focusInside = root.contains(document.activeElement);
+    if (slides.length > 1 && !document.hidden && !reducedMotion &&
+        !pointerInside && !focusInside) {
       timer = window.setInterval(() => showSlide(activeIndex + 1), 5000);
     }
   }
