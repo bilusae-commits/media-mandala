@@ -1,6 +1,13 @@
--- MANDALA MEDIA STORAGE
--- Run this migration in the connected Supabase project if the project connection
--- does not allow automated migrations from ChatGPT.
+-- MANDALA MEDIA STORAGE — legacy bucket bootstrap helper.
+--
+-- IMPORTANT:
+-- This file is retained for reference/compatibility only. It is NOT a timestamped
+-- migration and must not be used to grant staff permissions.
+-- The previous broad Editor UPDATE policy has been removed because it could
+-- bypass the current published-content media protections.
+--
+-- Apply the timestamped migrations in order to establish current Admin/Editor
+-- permissions. This helper only ensures the public bucket and public read policy.
 
 insert into storage.buckets (id, name, public)
 values ('mandala-media', 'mandala-media', true)
@@ -16,18 +23,5 @@ on storage.objects for select
 to anon, authenticated
 using (bucket_id = 'mandala-media');
 
-create policy "mandala media staff upload"
-on storage.objects for insert
-to authenticated
-with check (bucket_id = 'mandala-media' and (public.is_admin() or public.is_editor()));
-
-create policy "mandala media staff update"
-on storage.objects for update
-to authenticated
-using (bucket_id = 'mandala-media' and (public.is_admin() or public.is_editor()))
-with check (bucket_id = 'mandala-media' and (public.is_admin() or public.is_editor()));
-
-create policy "mandala media admin delete"
-on storage.objects for delete
-to authenticated
-using (bucket_id = 'mandala-media' and public.is_admin());
+-- Do not add INSERT / UPDATE / DELETE policies here.
+-- Current role-aware policies are defined by the timestamped CMS migrations.
