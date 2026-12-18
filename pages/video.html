@@ -2466,6 +2466,11 @@ function renderFeatured(){
 
   if(image){
 
+    image.onerror = function(){
+      this.onerror = null;
+      this.src = FALLBACK_IMAGE;
+    };
+
     image.src =
       getThumbnail(video);
 
