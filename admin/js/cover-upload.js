@@ -32,7 +32,7 @@ async function uploadCover(){
  const up=await db.storage.from(BUCKET).upload(path,blob,{cacheControl:"31536000",upsert:false,contentType:"image/webp"});
  if(up.error)throw up.error;
  const publicUrl=db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
- window.MandalaArticleCoverUpload={path,url:publicUrl};
+ const uploaded={path,url:publicUrl};window.MandalaArticleCoverUpload=uploaded;window.MandalaArticleCoverUploads=window.MandalaArticleCoverUploads||[];window.MandalaArticleCoverUploads.push(uploaded);
  if(urlInput)urlInput.value=publicUrl;
  const preview=$("cover-preview-image");const box=$("cover-preview");if(preview){preview.src=publicUrl;box?.classList.add("show");}
  show("Cover berhasil diupload.","success");
