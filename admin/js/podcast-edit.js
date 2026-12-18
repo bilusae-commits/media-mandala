@@ -54,9 +54,10 @@
       const oldAudio=editing?.audio_url||null,newAudio=payload.audio_url;
       const db=await MandalaSupabase.getClient();
       const result=editing
-        ?await db.from('podcasts').update(payload).eq('id',id)
-        :await db.from('podcasts').insert(payload);
+        ?await db.from('podcasts').update(payload).eq('id',id).select('id').maybeSingle()
+        :await db.from('podcasts').insert(payload).select('id').single();
       if(result.error)throw result.error;
+      if(!result.data)throw new Error('Podcast tidak ditemukan atau perubahan tidak tersimpan.');
       committed=true;
       let warning='';
       if(oldAudio&&oldAudio!==newAudio){
