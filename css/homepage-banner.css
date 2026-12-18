@@ -48,3 +48,14 @@ body[data-base="./"] #topicBannerSection .mandala-promo-strip:hover .mandala-pro
 
 /* The banner must remain visible even while the page reveal observer initializes. */
 body[data-base="./"] #topicBannerSection.reveal,body[data-base="./"] #topicBannerSection.reveal.is-visible,body[data-base="./"] #topicBannerSection.reveal.visible{opacity:1!important;visibility:visible!important;transform:none!important}
+
+
+/* Respect reduced-motion preferences: keep manual banner navigation, remove fades. */
+@media (prefers-reduced-motion: reduce) {
+  body[data-base="./"] #topicBannerSection .mandala-promo-slide {
+    transition: none !important;
+  }
+  body[data-base="./"] #topicBannerSection .mandala-promo-arrow {
+    transition: none !important;
+  }
+}
