@@ -51,11 +51,11 @@ async function hasReferences(sb: any, key: string) {
   const specs = [
     ['podcasts', ['audio_url', 'cover_image_url']],
     ['playlists', ['cover_image_url']],
-    ['articles', ['cover_image_url']],
+    ['articles', ['cover_image_url', 'content']],
     ['categories', ['image_url']],
     ['homepage_banners', ['image_key', 'image_url']],
     ['homepage_settings', ['hero_image_main', 'hero_image_main_key', 'hero_image_secondary', 'hero_image_secondary_key', 'hero_image_tertiary', 'hero_image_tertiary_key', 'hero_overlay_image', 'hero_overlay_image_key']],
-    ['media', ['storage_path']],
+    ['media', ['file_url', 'storage_path']],
     ['article_media', ['storage_path', 'image_url']],
   ] as const;
   for (const [table, columns] of specs) {
