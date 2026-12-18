@@ -46,7 +46,7 @@
         document.head.appendChild(script);
       };
       load('mandala-youtube-cover-script','./js/youtube-cover.js?v=20260907.3');
-      load('mandala-cover-upload-script','./js/cover-upload.js?v=20261218.4');
+      load('mandala-cover-upload-script','./js/cover-upload.js?v=20261218.5');
     };
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',loadCoverHelpers,{once:true});
     else loadCoverHelpers();
