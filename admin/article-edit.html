@@ -24,6 +24,6 @@
 <script src="../js/config.js?v=20260907.1"></script>
 <script src="../js/supabase-client.js?v=20261218.2"></script>
 
-<script type="module" src="./js/article-edit.js?v=20261218.6"></script>
+<script type="module" src="./js/article-edit.js?v=20261218.7"></script>
 <script>(function(){const input=document.getElementById('cover_image_url'),box=document.getElementById('cover-preview'),img=document.getElementById('cover-preview-image');function preview(){const url=(input?.value||'').trim();if(!url){box?.classList.remove('show');return}img.src=url;box.classList.add('show');img.onerror=function(){box.classList.remove('show')}}input?.addEventListener('input',preview);input?.addEventListener('change',preview);window.addEventListener('load',preview)})();</script>
 </body></html>
