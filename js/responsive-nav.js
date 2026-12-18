@@ -32,6 +32,13 @@
           nav.classList.remove('mandala-mobile-nav-open');
         }
       });
+      window.addEventListener('resize', function () {
+        if (window.innerWidth > 1050) {
+          button.setAttribute('aria-expanded', 'false');
+          button.setAttribute('aria-label', 'Buka navigasi');
+          nav.classList.remove('mandala-mobile-nav-open');
+        }
+      }, { passive: true });
       nav.appendChild(button);
     });
   }
