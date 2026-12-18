@@ -6,6 +6,7 @@
   const $=id=>document.getElementById(id);
   async function token(){const db=await MandalaSupabase.getClient();const {data,error}=await db.auth.getSession();if(error)throw error;if(!data.session?.access_token)throw Error("Sesi Admin berakhir. Silakan masuk kembali.");return data.session.access_token}
   async function upload(file,action="upload",key=""){
+    if(action==="upload"&&file){if(file.size>10*1024*1024)throw Error("Gambar maksimal 10 MB.");if(!["image/jpeg","image/png","image/webp","image/gif"].includes(file.type))throw Error("Gambar harus JPG, PNG, WebP, atau GIF.");}
     const auth=await MandalaCMS.getCurrentAuth();if(auth?.role!=="admin")throw Error("Hanya Admin yang dapat mengelola banner.");
     const fd=new FormData();fd.append("action",action);if(file)fd.append("file",file);if(action==="upload")fd.append("slot","banner");if(key)fd.append("key",key);
     const response=await fetch(ENDPOINT,{method:"POST",headers:{Authorization:"Bearer "+await token()},body:fd});
