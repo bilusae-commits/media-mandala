@@ -18,7 +18,7 @@ function slugify(v){return String(v||"").toLowerCase().trim().normalize("NFD").r
 function getArticleId(){return new URLSearchParams(location.search).get("id")}
 function publicUrl(path){return path&&db?db.storage.from(MEDIA_BUCKET).getPublicUrl(path).data.publicUrl:""}
 function validArticleMediaPath(path){const p=String(path||"").trim();if(!p||p.split("/").some(x=>!x||x==="."||x===".."))return null;const uuid="[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}",ext="[a-z0-9]{1,8}";const cover=new RegExp("^covers/[a-z0-9-]+/"+uuid+"\\."+ext+"$","i"),media=new RegExp("^"+uuid+"/"+uuid+"\\."+ext+"$","i");return cover.test(p)||media.test(p)?p:null}
-function articleMediaPath(value){const raw=String(value||"").trim();if(!raw)return null;if(!/^https?:\/\//i.test(raw))return validArticleMediaPath(raw);try{const u=new URL(raw),marker="/storage/v1/object/public/"+MEDIA_BUCKET+"/";if(!u.hostname.endsWith(".supabase.co")||!u.pathname.includes(marker))return null;return validArticleMediaPath(decodeURIComponent(u.pathname.slice(u.pathname.indexOf(marker)+marker.length)))}catch(_){return null}}
+function articleMediaPath(value){const raw=String(value||"").trim();if(!raw)return null;if(!/^https?:\/\//i.test(raw))return validArticleMediaPath(raw);try{const u=new URL(raw),marker="/storage/v1/object/public/"+MEDIA_BUCKET+"/";if(u.hostname!=="roeckoabffhyctfkvbhw.supabase.co"||!u.pathname.includes(marker))return null;return validArticleMediaPath(decodeURIComponent(u.pathname.slice(u.pathname.indexOf(marker)+marker.length)))}catch(_){return null}}
 async function articleMediaReferenced(path,url,excludeArticleId=null){
  const checks=[
   ["articles","cover_image_url",true],
