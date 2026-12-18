@@ -6,11 +6,11 @@ The `functions/*/index.ts` files in this repository are synchronized from the de
 
 ## Migrations
 
-The connected production project currently reports migration history beginning at `20260824054610` and continuing through `20261218143412`.
+The timestamped SQL migration files are synchronized with the connected production project's applied migration history. Historical statements were recovered from the production migration ledger; they were copied into GitHub for source control and were **not re-applied** to production.
 
-The repository contains the recent 2026-12 migrations, but does **not** yet contain every historical migration recorded by the production database (including a number of 2026-08 through 2026-10 entries). Those missing migration bodies have not been reconstructed because migration names alone are not enough to safely recreate their SQL.
+Use the timestamped files as the migration history. Do not run a database reset/rebuild against production as part of routine maintenance.
 
-Until the missing historical migration files are recovered, do not treat this repository as a complete clean-install migration chain, and do not use a database reset/rebuild against production. The live database remains the authority for the already-applied historical changes.
+`schema.sql` is a schema reference/snapshot, not a substitute for the ordered migration history.
 
 ## Legacy storage helper
 
