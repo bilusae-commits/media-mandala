@@ -1,0 +1,1 @@
+alter policy "staff upload podcast audio" on storage.objects to authenticated; alter policy "staff update podcast audio" on storage.objects to authenticated; alter policy "staff delete podcast audio" on storage.objects to authenticated;
