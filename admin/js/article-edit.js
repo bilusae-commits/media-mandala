@@ -28,7 +28,20 @@ async function articleMediaReferenced(path,url,excludeArticleId=null){
   ["article_media","storage_path",false],
   ["media","file_url",false],
   ["media","storage_path",false],
-  ["categories","image_url",false]
+  ["categories","image_url",false],
+  ["videos","thumbnail_url",false],
+  ["podcasts","cover_image_url",false],
+  ["playlists","cover_image_url",false],
+  ["homepage_banners","image_url",false],
+  ["homepage_banners","image_key",false],
+  ["homepage_settings","hero_image_main",false],
+  ["homepage_settings","hero_image_secondary",false],
+  ["homepage_settings","hero_image_tertiary",false],
+  ["homepage_settings","hero_overlay_image",false],
+  ["homepage_settings","hero_image_main_key",false],
+  ["homepage_settings","hero_image_secondary_key",false],
+  ["homepage_settings","hero_image_tertiary_key",false],
+  ["homepage_settings","hero_overlay_image_key",false]
  ];
  for(const [table,column,excludeCurrent] of checks){for(const needle of [path,url].filter(Boolean)){let query=db.from(table).select("id").ilike(column,"%"+needle+"%").limit(1);if(excludeCurrent&&excludeArticleId)query=query.neq("id",excludeArticleId);const{data,error}=await query.maybeSingle();if(error)throw new Error("Referensi file pada "+table+" tidak dapat diperiksa; file dipertahankan.");if(data)return true}}
  return false
