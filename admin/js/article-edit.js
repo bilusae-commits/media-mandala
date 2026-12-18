@@ -34,7 +34,7 @@ async function articleMediaReferenced(path,url,excludeArticleId=null){
   ["media",["file_url","storage_path"]],
   ["categories",["image_url"]],
   ["videos",["thumbnail_url"]],
-  ["podcasts",["cover_image_url"]],
+  ["podcasts",["cover_image_url","audio_url"]],
   ["playlists",["cover_image_url"]],
   ["homepage_banners",["image_url","image_key"]],
   ["homepage_settings",["hero_image_main","hero_image_secondary","hero_image_tertiary","hero_overlay_image","hero_image_main_key","hero_image_secondary_key","hero_image_tertiary_key","hero_overlay_image_key"]]
@@ -81,7 +81,7 @@ async function save(status=null){
   const result=currentArticle?await CMS.updateArticle(currentArticle.id,payload):await CMS.createArticle(payload);
   committed=true;currentArticle=result;articleId.value=result.id;pageTitle.textContent="Ubah Artikel";history.replaceState({},"",`article-edit.html?id=${encodeURIComponent(result.id)}`);updateUI();
   let cleanupWarning=false,stillUsed=false;
-  if(oldCover&&oldCover!==coverUrl){try{const cleanup=await cleanupArticleMedia(oldCover,result.id);stillUsed=cleanup?.reason==="still_referenced"}catch(cleanError){console.warn("Sampul artikel lama belum berhasil dibersihkan:",cleanError);cleanupWarning=true}}
+  if(oldCover&&oldCover!==coverUrl){try{const cleanup=await cleanupArticleMedia(oldCover,result.id);stillUsed=cleanup?.reason==="still_referenced";if(cleanup?.skipped)cleanupWarning=true}catch(cleanError){console.warn("Sampul artikel lama belum berhasil dibersihkan:",cleanError);cleanupWarning=true}}
   for(const upload of stagedUploads){if(upload?.path&&upload.url!==coverUrl){try{const cleanup=await cleanupArticleMedia(upload.path);if(cleanup?.skipped)cleanupWarning=true}catch(cleanError){console.warn("Sampul unggahan sementara belum berhasil dibersihkan:",cleanError);cleanupWarning=true}}}
   window.MandalaArticleCoverUpload=null;window.MandalaArticleCoverUploads=[];
   await loadMedia(result.id);
