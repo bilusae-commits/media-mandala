@@ -1,11 +1,47 @@
-/* Homepage independent advertising banner slideshow. Preserve the existing banner frame dimensions. */
-body[data-base="./"] .mandala-promo-slide{flex:0 0 100%;width:100%;height:100%;display:block;overflow:hidden}
-body[data-base="./"] .mandala-promo-slide img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
-body[data-base="./"] .homepage-banner-controls{position:absolute;z-index:6;inset:0;pointer-events:none}
-body[data-base="./"] .homepage-banner-controls .mandala-promo-arrow{pointer-events:auto}
-body[data-base="./"] .homepage-banner-dots{position:absolute;left:50%;bottom:9px;display:flex;gap:6px;transform:translateX(-50%);pointer-events:auto}
-body[data-base="./"] .homepage-banner-dots button{width:6px;height:6px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.55)}
-body[data-base="./"] .homepage-banner-dots button[aria-current="true"]{background:#fff;transform:scale(1.25)}
-@media(hover:hover){body[data-base="./"] .homepage-banner-controls{opacity:0;transition:opacity .2s ease}body[data-base="./"] .mandala-promo-strip:hover .homepage-banner-controls,body[data-base="./"] .mandala-promo-strip:focus-within .homepage-banner-controls{opacity:1}}
-/* Admin banner manager */
-.banner-admin{display:grid;gap:14px}.banner-upload-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.banner-upload-line span{font-size:9px;color:var(--muted)}.banner-notice{padding:10px 12px;background:#f5f7f9;border-left:3px solid var(--navy);font-size:9px;color:var(--muted)}.banner-notice.error{background:#fff1f1;color:#9b3d3d}.banner-empty{padding:20px;text-align:center;border:1px dashed var(--border);border-radius:6px;color:var(--muted);font-size:10px}.banner-admin-row{display:grid;grid-template-columns:minmax(160px,260px) minmax(0,1fr);gap:14px;padding:13px;border:1px solid var(--border);border-radius:7px;background:#fff}.banner-admin-thumb{aspect-ratio:16/5;overflow:hidden;background:#eef1f4;border-radius:5px}.banner-admin-thumb img{width:100%;height:100%;object-fit:cover}.banner-admin-fields{display:grid;grid-template-columns:120px minmax(0,1fr);gap:9px 12px;align-content:start}.banner-admin-fields label{display:grid;gap:5px;font-size:8px;font-weight:700;color:var(--muted)}.banner-admin-fields input[type=number],.banner-admin-fields input[type=url]{width:100%;min-width:0;padding:8px;border:1px solid var(--border);border-radius:4px;font:inherit;font-size:10px}.banner-admin-fields .banner-admin-active{display:flex;align-items:center;gap:7px;grid-column:1/-1}.banner-admin-fields .banner-admin-actions{display:flex;gap:7px;grid-column:1/-1}.banner-admin-fields .btn{font-size:9px;min-height:32px;padding:7px 12px}@media(max-width:680px){.banner-admin-row{grid-template-columns:1fr}.banner-admin-fields{grid-template-columns:1fr}.banner-admin-fields .banner-admin-active,.banner-admin-fields .banner-admin-actions{grid-column:1}}
+/* Independent homepage ad banner: restore the original dark frame and keep the full artwork visible. */
+body[data-base="./"] #topicBannerSection{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  width:100%!important;margin:0!important;padding:8px 0 24px!important;
+  background:transparent!important;
+}
+body[data-base="./"] #topicBannerSection>.w{width:calc(100% - 56px)!important;max-width:none!important;margin:0 auto!important;padding:0!important}
+body[data-base="./"] #topicBannerSection .mandala-promo-strip{
+  position:relative!important;display:block!important;width:100%!important;
+  height:clamp(260px,27vw,360px)!important;min-height:260px!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;
+  background:#000!important;border:0!important;border-radius:16px!important;
+  box-shadow:none!important;isolation:isolate!important;
+}
+body[data-base="./"] #topicBannerSection .mandala-promo-track{
+  position:relative!important;display:block!important;width:100%!important;height:100%!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;background:#000!important;
+}
+body[data-base="./"] #topicBannerSection .mandala-promo-slide{
+  position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;background:#000!important;
+  opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+  transition:opacity .45s ease,visibility .45s ease!important;
+}
+body[data-base="./"] #topicBannerSection .mandala-promo-slide.is-active{
+  opacity:1!important;visibility:visible!important;pointer-events:auto!important;z-index:1!important;
+}
+body[data-base="./"] #topicBannerSection .mandala-promo-slide img{
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:none!important;max-height:none!important;object-fit:contain!important;
+  object-position:center!important;background:#000!important;
+}
+body[data-base="./"] #topicBannerSection .homepage-banner-controls{position:absolute!important;z-index:5!important;inset:0!important;pointer-events:none!important}
+body[data-base="./"] #topicBannerSection .homepage-banner-controls button{pointer-events:auto!important}
+body[data-base="./"] #topicBannerSection .homepage-banner-dots{position:absolute!important;left:50%!important;bottom:10px!important;display:flex!important;gap:7px!important;transform:translateX(-50%)!important}
+body[data-base="./"] #topicBannerSection .homepage-banner-dots button{width:7px!important;height:7px!important;padding:0!important;border:0!important;border-radius:50%!important;background:rgba(255,255,255,.55)!important}
+body[data-base="./"] #topicBannerSection .homepage-banner-dots button[aria-current="true"]{background:#fff!important}
+body[data-base="./"] #topicBannerSection .mandala-promo-arrow{position:absolute!important;top:50%!important;width:34px!important;height:34px!important;margin-top:-17px!important;border:1px solid rgba(255,255,255,.55)!important;border-radius:50%!important;background:rgba(5,20,35,.72)!important;color:#fff!important;font-size:25px!important;line-height:1!important;opacity:0!important;visibility:hidden!important}
+body[data-base="./"] #topicBannerSection .mandala-promo-arrow.is-prev{left:12px!important}
+body[data-base="./"] #topicBannerSection .mandala-promo-arrow.is-next{right:12px!important}
+body[data-base="./"] #topicBannerSection .mandala-promo-strip:hover .mandala-promo-arrow,body[data-base="./"] #topicBannerSection .mandala-promo-strip:focus-within .mandala-promo-arrow{opacity:1!important;visibility:visible!important}
+@media(hover:none){body[data-base="./"] #topicBannerSection .mandala-promo-arrow{opacity:.85!important;visibility:visible!important}}
+@media(max-width:760px){
+ body[data-base="./"] #topicBannerSection{padding:4px 0 18px!important}
+ body[data-base="./"] #topicBannerSection>.w{width:calc(100% - 24px)!important}
+ body[data-base="./"] #topicBannerSection .mandala-promo-strip{height:clamp(170px,48vw,260px)!important;min-height:170px!important;border-radius:10px!important}
+}
