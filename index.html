@@ -82,7 +82,7 @@ document.addEventListener("error",function(event){
     });
     nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",closeMenu));
     document.addEventListener("keydown",event=>{if(event.key==="Escape")closeMenu();});
-    window.addEventListener("resize",()=>{if(window.innerWidth>900)closeMenu();},{passive:true});
+    window.addEventListener("resize",()=>{if(window.innerWidth>760)closeMenu();},{passive:true});
   }
 })();
 (function(){const header=document.getElementById("siteHeader");if(!header)return;const sync=()=>header.classList.toggle("scrolled",window.scrollY>20);sync();window.addEventListener("scroll",sync,{passive:true})})();
