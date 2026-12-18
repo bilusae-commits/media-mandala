@@ -32,13 +32,14 @@ function resolveKey(input: unknown) {
   let key = raw;
   if (/^https:\/\//i.test(raw)) {
     const u = new URL(raw);
-    if (u.hostname.toLowerCase() !== 'f005.backblazeb2.com') {
+    if (!/^f[0-9]+\.backblazeb2\.com$/i.test(u.hostname)) {
       throw new Error('URL file tidak diizinkan.');
     }
     const decoded = decodeURIComponent(u.pathname);
-    const match = decoded.match(/^\/file\/Mandala-Podcast\/(.+)$/);
-    if (!match) throw new Error('URL harus menunjuk ke bucket Mandala-Podcast.');
-    key = match[1];
+    const expectedBucket = Deno.env.get('B2_PLAYLIST_BUCKET_NAME') || Deno.env.get('B2_BUCKET_NAME') || BUCKET_NAME;
+    const prefix = `/file/${expectedBucket}/`;
+    if (!decoded.startsWith(prefix)) throw new Error('URL harus menunjuk ke bucket media Mandala.');
+    key = decoded.slice(prefix.length);
   }
   if (!/^(?:podcasts|playlist-covers)\/[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.[a-z0-9]{1,8}$/i.test(key)) {
     throw new Error('Format key file tidak valid.');
@@ -66,7 +67,7 @@ async function hasReferences(sb: any, key: string) {
   return false;
 }
 
-async function authorizeB2() {
+async function authorizeB2(bucketId: string, bucketName: string) {
   const id = Deno.env.get('B2_KEY_ID');
   const key = Deno.env.get('B2_APPLICATION_KEY');
   if (!id || !key) throw new Error('Backblaze credentials are missing.');
@@ -77,7 +78,7 @@ async function authorizeB2() {
   const storage = data?.apiInfo?.storageApi;
   if (!data?.authorizationToken || !storage?.apiUrl) throw new Error('Backblaze authorization response is incomplete.');
   const allowed = data.allowed?.buckets || storage.allowed?.buckets || [];
-  if (allowed.length && !allowed.some((b: any) => b.id === BUCKET_ID || b.name === BUCKET_NAME)) {
+  if (allowed.length && !allowed.some((b: any) => b.id === bucketId || b.name === bucketName)) {
     throw new Error('Backblaze key tidak memiliki akses ke bucket media Mandala.');
   }
   return { token: data.authorizationToken, apiUrl: storage.apiUrl };
@@ -94,7 +95,7 @@ async function b2Post(apiUrl: string, endpoint: string, token: string, body: unk
   return raw ? JSON.parse(raw) : {};
 }
 
-async function deleteExactFile(apiUrl: string, token: string, key: string) {
+async function deleteExactFile(apiUrl: string, token: string, bucketId: string, key: string) {
   let startFileName: string | undefined = key;
   let startFileId: string | undefined;
   let deleted = 0;
@@ -103,7 +104,7 @@ async function deleteExactFile(apiUrl: string, token: string, key: string) {
   while (startFileName && pages < 10) {
     pages++;
     const result = await b2Post(apiUrl, 'b2_list_file_versions', token, {
-      bucketId: BUCKET_ID,
+      bucketId,
       startFileName,
       ...(startFileId ? { startFileId } : {}),
       maxFileCount: 1000,
@@ -133,8 +134,10 @@ Deno.serve(async (req) => {
     if (await hasReferences(sb, key)) {
       return json({ ok: true, deleted: false, reason: 'still_referenced', message: 'File masih digunakan oleh data Mandala; file dipertahankan.' });
     }
-    const b2 = await authorizeB2();
-    const versionsDeleted = await deleteExactFile(b2.apiUrl, b2.token, key);
+    const playlistBucket = { id: Deno.env.get('B2_PLAYLIST_BUCKET_ID') || Deno.env.get('B2_BUCKET_ID') || BUCKET_ID, name: Deno.env.get('B2_PLAYLIST_BUCKET_NAME') || Deno.env.get('B2_BUCKET_NAME') || BUCKET_NAME };
+    const bucket = key.startsWith('podcasts/') ? { id: BUCKET_ID, name: BUCKET_NAME } : playlistBucket;
+    const b2 = await authorizeB2(bucket.id, bucket.name);
+    const versionsDeleted = await deleteExactFile(b2.apiUrl, b2.token, bucket.id, key);
     return json({ ok: true, deleted: versionsDeleted > 0, versionsDeleted, key });
   } catch (error) {
     console.error(error);
