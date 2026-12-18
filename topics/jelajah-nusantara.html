@@ -3284,11 +3284,7 @@ button{
         <!-- =================================================
              VIDEO UTAMA
 
-             GANTI FILE INI NANTI:
-             assets/videos/jelajah-nusantara.mp4
-
-             Untuk sekarang jika file belum ada,
-             placeholder tetap terlihat.
+             Placeholder visual dipertahankan sampai aset video tersedia.
              ================================================= -->
 
         <div
@@ -3299,24 +3295,9 @@ button{
 
             <div class="video-player">
 
-                <div class="video-placeholder"></div>
+                <div class="video-placeholder" role="img" aria-label="Pratinjau video Jelajah Nusantara"></div>
 
-                <video
-                    controls
-                    preload="metadata"
-                    playsinline
-                    data-local-video
-                >
-
-                    <source
-                        src="../assets/videos/jelajah-nusantara.mp4"
-                        type="video/mp4"
-                    >
-
-                    Peramban Anda tidak mendukung
-                    pemutar video.
-
-                </video>
+                <!-- Pemutar video akan ditambahkan setelah aset video tersedia. -->
 
 
                 <div class="video-overlay">
@@ -3381,20 +3362,9 @@ button{
                 class="video-card reveal"
             >
 
-                <div class="video-thumb">
+                <div class="video-thumb" role="img" aria-label="Pratinjau video wilayah Nusantara">
 
-                    <video
-                        muted
-                        preload="metadata"
-                        playsinline
-                    >
 
-                        <source
-                            src="../assets/videos/jelajah-jawa.mp4"
-                            type="video/mp4"
-                        >
-
-                    </video>
 
                 </div>
 
@@ -3428,18 +3398,7 @@ button{
 
                 <div class="video-thumb">
 
-                    <video
-                        muted
-                        preload="metadata"
-                        playsinline
-                    >
 
-                        <source
-                            src="../assets/videos/jelajah-bali.mp4"
-                            type="video/mp4"
-                        >
-
-                    </video>
 
                 </div>
 
@@ -3473,18 +3432,7 @@ button{
 
                 <div class="video-thumb">
 
-                    <video
-                        muted
-                        preload="metadata"
-                        playsinline
-                    >
 
-                        <source
-                            src="../assets/videos/jelajah-nusantara-timur.mp4"
-                            type="video/mp4"
-                        >
-
-                    </video>
 
                 </div>
 
