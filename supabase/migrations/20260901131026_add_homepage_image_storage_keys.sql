@@ -1,0 +1,1 @@
+alter table public.homepage_settings add column if not exists hero_image_main_key text, add column if not exists hero_image_secondary_key text, add column if not exists hero_image_tertiary_key text, add column if not exists hero_overlay_image_key text;
