@@ -20,13 +20,13 @@
   async function getVideo(id){const db=await getDb();const {data,error}=await db.from('videos').select('*').eq('id',id).maybeSingle();if(error)throw error;return data;}
   async function createVideo(payload){const db=await getDb();const {data,error}=await db.from('videos').insert(payload).select().single();if(error)throw error;return data;}
   async function updateVideo(id,payload){const db=await getDb();const {data,error}=await db.from('videos').update(payload).eq('id',id).select().single();if(error)throw error;return data;}
-  async function deleteVideo(id){const db=await getDb();const {error}=await db.from('videos').delete().eq('id',id);if(error)throw error;return true;}
+  async function deleteVideo(id){const db=await getDb();const {data,error}=await db.from('videos').delete().eq('id',id).select('id').maybeSingle();if(error)throw error;if(!data)throw new Error('Video tidak ditemukan atau tidak dapat dihapus.');return true;}
   const ARTICLE_COLUMNS='id,title,slug,excerpt,content,cover_image_url,category_id,status,featured,published_at,created_at,updated_at,author_id,categories:category_id(id,name,slug)';
   async function articles(){const db=await getDb();const {data,error}=await db.from('articles').select(ARTICLE_COLUMNS).order('created_at',{ascending:false});if(error)throw error;return data||[];}
   async function article(id){const db=await getDb();const {data,error}=await db.from('articles').select(ARTICLE_COLUMNS).eq('id',id).maybeSingle();if(error)throw error;if(!data)throw new Error('Artikel tidak ditemukan.');return data;}
   async function createArticle(payload){const db=await getDb();const {data,error}=await db.from('articles').insert(payload).select(ARTICLE_COLUMNS).single();if(error)throw error;return data;}
   async function updateArticle(id,payload){const db=await getDb();const {data,error}=await db.from('articles').update(payload).eq('id',id).select(ARTICLE_COLUMNS).single();if(error)throw error;return data;}
-  async function deleteArticle(id){const db=await getDb();const {error}=await db.from('articles').delete().eq('id',id);if(error)throw error;return true;}
+  async function deleteArticle(id){const db=await getDb();const {data,error}=await db.from('articles').delete().eq('id',id).select('id').maybeSingle();if(error)throw error;if(!data)throw new Error('Artikel tidak ditemukan atau tidak dapat dihapus.');return true;}
   async function changeStatus(tableName,id,status){if(!tableName||!id||!status)throw new Error('Data status tidak lengkap.');const db=await getDb();const payload={status,published_at:status==='published'?new Date().toISOString():null};const {data,error}=await db.from(tableName).update(payload).eq('id',id).select().single();if(error)throw error;return data;}
   async function getCategories(){const db=await getDb();const {data,error}=await db.from('categories').select('*').order('name',{ascending:true});if(error)throw error;return data||[];}
   async function select(tableName,columns='*'){const db=await getDb();const {data,error}=await db.from(tableName).select(columns);if(error)throw error;return data||[];}
