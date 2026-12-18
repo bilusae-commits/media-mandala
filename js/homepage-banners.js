@@ -5,6 +5,7 @@
   const key = config.SUPABASE_PUBLISHABLE_KEY || config.SUPABASE_ANON_KEY || "";
   const root = document.getElementById("mandalaPromoStrip");
   const track = document.getElementById("mandalaPromoTrack");
+  const proxy = api + "/functions/v1/homepage-cover-image";
   if (!root || !track || !api || !key) {
     console.warn("Banner Beranda: konfigurasi atau elemen banner tidak ditemukan.");
     return;
@@ -61,7 +62,7 @@
       slide.setAttribute("aria-label", "Buka tautan banner " + (index + 1));
     }
     const image = document.createElement("img");
-    image.src = String(item.image_url || "").trim();
+    image.src = proxy + "?url=" + encodeURIComponent(String(item.image_url || "").trim());
     image.alt = "Banner promosi Mandala " + (index + 1);
     image.loading = "eager";
     image.decoding = "async";
