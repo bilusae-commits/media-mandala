@@ -1,0 +1,1 @@
+alter table public.podcasts add column if not exists content_type text not null default 'video' check (content_type in ('video','audio')), add column if not exists audio_url text, add column if not exists audio_duration integer; create index if not exists podcasts_content_type_idx on public.podcasts(content_type);
