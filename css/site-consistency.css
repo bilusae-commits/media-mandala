@@ -311,6 +311,11 @@ footer .copy, footer.footer .copy {
   header#siteHeader:has(.mobileToggle) nav.links,
   header.site-header:has(.mobileToggle) nav.links,
   header.header:has(.mobileToggle) nav.links { display:none!important; }
+  /* Keep the menu reachable in the 821–1050px tablet range.
+     The legacy page hides its desktop links here, so reveal its existing toggle too. */
+  header#siteHeader .mobileToggle,
+  header.site-header .mobileToggle,
+  header.header .mobileToggle { display:flex!important; }
   header#siteHeader nav.nav-menu, header.site-header nav.nav-menu, header.header nav.nav-menu {
     gap:12px!important; overflow-x:auto; scrollbar-width:none;
   }
